@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { urlFor } from '@/lib/sanity.client';
+import { urlFor } from '@/lib/urlFor';
 
 export default function ProjectCard({ project }) {
   return (

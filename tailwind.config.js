@@ -1,14 +1,26 @@
+/** @type {import('tailwindcss').Config} */
 module.exports = {
-  content: ["./app/**/*.{js,jsx,ts,tsx}", "./components/**/*.{js,jsx,ts,tsx}", "*.{js,ts,jsx,tsx,mdx}"],
+  // 1. Enable class-based dark mode for next-themes
+  darkMode: ["class"],
+
+  content: [
+    "./app/**/*.{js,ts,jsx,tsx,mdx}",
+    "./components/**/*.{js,ts,jsx,tsx,mdx}",
+  ],
   theme: {
     extend: {
+      // 2. Register the CSS variables from layout.tsx
+      fontFamily: {
+        sans: ["var(--font-geist-sans)"],
+        mono: ["var(--font-geist-mono)"],
+      },
       colors: {
-        primary: '#0f172a',
-        secondary: '#1e293b',
-        accent: '#3b82f6',
-        border: '#334155',
-        text: '#e2e8f0',
-        muted: '#94a3b8',
+        background: "var(--background)",
+        foreground: "var(--foreground)",
+        border: "var(--border)",
+        accent: "var(--accent)",
+        secondary: "var(--secondary)",
+        muted: "var(--muted)",
       },
     },
   },
