@@ -1,38 +1,29 @@
-const { createClient } = require('next-sanity');
-const imageUrlBuilder = require('@sanity/image-url').default;
+import { createClient, type QueryParams } from 'next-sanity';
 
-const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID || '';
-const dataset = process.env.NEXT_PUBLIC_SANITY_DATASET || 'production';
-const apiVersion = '2025-01-01';
+export const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID!;
+export const dataset = process.env.NEXT_PUBLIC_SANITY_DATASET || 'production';
+export const apiVersion = '2024-01-01'; // Use a valid YYYY-MM-DD date
 
-const client = createClient({
+export const client = createClient({
   projectId,
   dataset,
   apiVersion,
-  useCdn: false,
+  useCdn: false, // Set to true for production if you want faster caching
 });
 
-const builder = imageUrlBuilder(client);
-
-const urlFor = (source: any) => {
-  return builder.image(source);
-};
-
-const sanityFetch = async ({ query, params = {} }: { query: string; params?: Record<string, any> }) => {
+export async function sanityFetch<const QueryString extends string>({
+  query,
+  params = {},
+}: {
+  query: QueryString;
+  params?: QueryParams;
+}) {
   try {
     return await client.fetch(query, params, {
-      cache: 'no-store',
+      cache: 'no-store', // Ensures fresh data on every fetch
     });
   } catch (error) {
     console.error('Sanity fetch error:', error);
     throw error;
   }
-};
-
-module.exports = {
-  client,
-  urlFor,
-  sanityFetch,
-};
-
-export { client, urlFor, sanityFetch };
+}
