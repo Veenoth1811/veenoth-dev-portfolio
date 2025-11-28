@@ -5,6 +5,9 @@ import { urlFor } from '@/lib/urlFor';
 import Image from 'next/image';
 
 export default function SkillMarquee({ skills }) {
+  // Flatten skills from categories
+  const allSkills = skills?.flatMap(category => category.skills || []) || [];
+  
   return (
     <section className="py-20 overflow-hidden bg-secondary/30 border-y border-white/5">
       <div className="container mb-10 text-center">
@@ -14,11 +17,11 @@ export default function SkillMarquee({ skills }) {
       <div className="relative flex overflow-x-hidden group">
         <div className="animate-marquee flex gap-12 whitespace-nowrap py-4">
           {/* First Set */}
-          {skills?.map((skill) => (
+          {allSkills?.map((skill) => (
             <SkillItem key={skill._id} skill={skill} />
           ))}
           {/* Duplicate Set for infinite loop */}
-          {skills?.map((skill) => (
+          {allSkills?.map((skill) => (
             <SkillItem key={`${skill._id}-duplicate`} skill={skill} />
           ))}
         </div>
