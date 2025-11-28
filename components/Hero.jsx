@@ -113,8 +113,9 @@ export default function Hero() {
             
             <div className="flex items-center gap-3">
               <a
-                href="/resume.pdf" 
+                href="./Veenoth_Resume.pdf" 
                 target="_blank"
+                rel="noopener noreferrer"
                 className="flex items-center gap-2 px-6 py-3 bg-transparent text-slate-300 text-sm border border-slate-700 rounded-lg font-medium hover:border-slate-500 hover:text-white hover:bg-slate-800 transition-all duration-300"
                 onClick={(e) => e.stopPropagation()}
               >
@@ -124,7 +125,7 @@ export default function Hero() {
               
               <div className="flex gap-2">
                 <a 
-                  href="https://github.com" 
+                  href="https://github.com/Veenoth1811" 
                   target="_blank" 
                   className="p-3 bg-slate-900/50 border border-slate-700 rounded-lg text-slate-400 hover:text-white hover:border-slate-500 hover:bg-slate-800 transition-all duration-300"
                   aria-label="GitHub"
@@ -133,7 +134,7 @@ export default function Hero() {
                   <Github className="w-4 h-4" />
                 </a>
                 <a 
-                  href="https://linkedin.com" 
+                  href="https://linkedin.com/in/veenoth-m-499935251/" 
                   target="_blank" 
                   className="p-3 bg-slate-900/50 border border-slate-700 rounded-lg text-slate-400 hover:text-white hover:border-slate-500 hover:bg-slate-800 transition-all duration-300"
                   aria-label="LinkedIn"
@@ -153,7 +154,7 @@ export default function Hero() {
           transition={{ duration: 0.6, ease: "easeOut", delay: 0.2 }}
           className="lg:w-1/2 mt-8 lg:mt-0 p-4 h-full flex justify-center lg:justify-end"
         >
-          <div className="relative w-full max-w-md aspect-square rounded-2xl overflow-hidden">
+          <div className="relative w-full max-w-sm aspect-square rounded-2xl overflow-hidden">
             <div className="absolute inset-0 bg-blue-500/10 blur-3xl -z-10 transform scale-90" />
             
             <img 

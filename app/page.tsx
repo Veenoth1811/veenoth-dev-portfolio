@@ -1,5 +1,8 @@
+// app/page.tsx
+
 import { sanityFetch } from '@/lib/sanity.client';
-import { SKILLS_QUERY, PROJECTS_QUERY, EXPERIENCE_QUERY } from '@/lib/queries';
+// Ensure only the queries you still need are imported
+import { SKILLS_QUERY, PROJECTS_QUERY, EXPERIENCE_QUERY } from '@/lib/queries'; 
 import Layout from '@/components/Layout';
 import ProjectCard from '@/components/ProjectCard';
 import ExperienceCard from '@/components/ExperienceCard';
@@ -7,22 +10,28 @@ import Hero from '@/components/Hero';
 import SkillMarquee from '@/components/SkillMarquee';
 import ContactForm from '@/components/ContactForm';
 import { Mail, MapPin, Github, Linkedin, FolderGit2, Briefcase } from 'lucide-react';
+
 export const revalidate = 60;
 
-// Mock contact info (replace with Sanity data if needed)
-const MOCK_CONTACT_INFO = {
-  email: 'hello@example.com',
+// MOCK CONTACT INFO DEFINED STATICALLY (Same as before)
+const STATIC_CONTACT_INFO = {
+  email: 'veenothsankar@gmail.com',
   location: 'Chennai, India',
-  github: 'https://github.com',
-  linkedin: 'https://linkedin.com',
+  github: 'https://github.com/veenoth1811', 
+  linkedin: 'https://www.linkedin.com/in/veenoth-m-499935251/', 
 };
 
+
 export default async function Home() {
+  // 🎯 FIX: Only destructure the three items fetched
   const [skills, projects, experience] = await Promise.all([
     sanityFetch({ query: SKILLS_QUERY }),
     sanityFetch({ query: PROJECTS_QUERY }),
     sanityFetch({ query: EXPERIENCE_QUERY }),
   ]);
+
+  // Use static data for contactInfo
+  const contactInfo = STATIC_CONTACT_INFO; 
 
   return (
     <Layout>
@@ -65,7 +74,7 @@ export default async function Home() {
                 <Briefcase className="w-8 h-8 text-blue-600 dark:text-blue-400" />
               </div>
               <h2 className="text-4xl md:text-5xl font-bold text-white mb-6 tracking-tight">
-                Professional Journey
+                Professional <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-400">Journey</span>
               </h2>
               <p className="text-lg text-slate-400 max-w-xl mx-auto leading-relaxed">
                 A timeline of my professional growth, key projects, and the experiences that shaped my career path.
@@ -95,36 +104,39 @@ export default async function Home() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
               {/* Contact Info */}
               <div className="lg:col-span-5 space-y-8">
-                {MOCK_CONTACT_INFO.email && (
-                  <a href={`mailto:${MOCK_CONTACT_INFO.email}`} className="flex items-start gap-4 p-4 rounded-xl bg-slate-900/50 border border-slate-800 hover:border-blue-500/50 transition-all">
+                {contactInfo.email && (
+                  <a 
+                    href={`mailto:${contactInfo.email}`} 
+                    className="flex items-start gap-4 p-4 rounded-xl bg-slate-900/50 border border-slate-800 hover:border-blue-500/50 transition-all"
+                  >
                     <Mail className="w-6 h-6 text-blue-400" />
                     <div>
                       <p className="text-sm text-slate-400">Email Me</p>
-                      <p className="text-white font-semibold">{MOCK_CONTACT_INFO.email}</p>
+                      <p className="text-white font-semibold">{contactInfo.email}</p>
                     </div>
                   </a>
                 )}
 
-                {MOCK_CONTACT_INFO.location && (
+                {contactInfo.location && (
                   <div className="flex items-start gap-4 p-4 rounded-xl bg-slate-900/50 border border-slate-800">
                     <MapPin className="w-6 h-6 text-emerald-400" />
                     <div>
                       <p className="text-sm text-slate-400">My Location</p>
-                      <p className="text-white font-semibold">{MOCK_CONTACT_INFO.location}</p>
+                      <p className="text-white font-semibold">{contactInfo.location}</p>
                     </div>
                   </div>
                 )}
 
                 <div className="grid grid-cols-2 gap-4 pt-4">
-                  {MOCK_CONTACT_INFO.github && (
-                    <a href={MOCK_CONTACT_INFO.github} target="_blank" rel="noopener noreferrer" className="p-4 rounded-xl border border-slate-800 bg-slate-900/50 hover:bg-slate-800 transition-all text-center text-slate-300">
+                  {contactInfo.github && (
+                    <a href={contactInfo.github} target="_blank" rel="noopener noreferrer" className="p-4 rounded-xl border border-slate-800 bg-slate-900/50 hover:bg-slate-800 transition-all text-center text-slate-300">
                       <Github className="w-8 h-8 mx-auto mb-2" />
                       GitHub
                     </a>
                   )}
 
-                  {MOCK_CONTACT_INFO.linkedin && (
-                    <a href={MOCK_CONTACT_INFO.linkedin} target="_blank" rel="noopener noreferrer" className="p-4 rounded-xl border border-blue-900 bg-blue-900/20 hover:bg-blue-600 transition-all text-center text-blue-400 hover:text-white">
+                  {contactInfo.linkedin && (
+                    <a href={contactInfo.linkedin} target="_blank" rel="noopener noreferrer" className="p-4 rounded-xl border border-blue-900 bg-blue-900/20 hover:bg-blue-600 transition-all text-center text-blue-400 hover:text-white">
                       <Linkedin className="w-8 h-8 mx-auto mb-2" />
                       LinkedIn
                     </a>
