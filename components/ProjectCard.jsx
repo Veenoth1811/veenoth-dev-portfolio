@@ -13,7 +13,7 @@ export default function ProjectCard({ project }) {
       {project.image && (
         <div className="relative h-48 bg-border">
           <Image
-            src={urlFor(project.image).url() || "/placeholder.svg"}
+            src={project.image ? urlFor(project.image).url() : "/placeholder.svg"}
             alt={project.title}
             fill
             className="object-cover"

@@ -4,6 +4,7 @@
 import React, { useState, useEffect } from 'react';
 import { Mail, MapPin, Github, Linkedin, ExternalLink, Send, Quote, Loader2, CheckCircle, AlertCircle } from 'lucide-react';
 import Layout from '@/components/Layout'; // Assuming '@/components/Layout' exists
+import Link from 'next/link';
 
 // Define quotes locally
 const QUOTES = [
@@ -54,16 +55,17 @@ export default function ContactPage() {
               
               {/* Email Link */}
               {contactInfo.email && (
-                <a 
-                  href={`mailto:${contactInfo.email}`} 
+                <Link href={`mailto:${contactInfo.email}`}
+                  aria-label="Send an email"  
+                  target="_blank" rel="noopener noreferrer" 
                   className="flex items-start gap-4 p-4 rounded-xl bg-slate-900/50 border border-slate-800 hover:border-blue-500/50 transition-all"
                 >
                   <Mail className="w-6 h-6 text-blue-400" />
                   <div>
-                    <p className="text-sm text-slate-400">Email Me</p>
+                    <p className="text-sm text-slate-400">Emailll Me</p>
                     <p className="text-white font-semibold">{contactInfo.email}</p>
                   </div>
-                </a>
+                </Link>
               )}
 
               {/* Location */}
