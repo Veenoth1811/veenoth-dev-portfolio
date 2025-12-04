@@ -10,6 +10,7 @@ import Hero from '@/components/Hero';
 import SkillMarquee from '@/components/SkillMarquee';
 import ContactForm from '@/components/ContactForm';
 import { Mail, MapPin, Github, Linkedin, FolderGit2, Briefcase } from 'lucide-react';
+import Link from 'next/link';
 
 export const revalidate = 60;
 
@@ -23,7 +24,7 @@ const STATIC_CONTACT_INFO = {
 
 
 export default async function Home() {
-  // 🎯 FIX: Only destructure the three items fetched
+  // Fetch data from Sanity
   const [skills, projects, experience] = await Promise.all([
     sanityFetch({ query: SKILLS_QUERY }),
     sanityFetch({ query: PROJECTS_QUERY }),
@@ -105,17 +106,19 @@ export default async function Home() {
               {/* Contact Info */}
               <div className="lg:col-span-5 space-y-8">
                 {contactInfo.email && (
-                  <a 
-                    href={`mailto:${contactInfo.email}`} 
-                    className="flex items-start gap-4 p-4 rounded-xl bg-slate-900/50 border border-slate-800 hover:border-blue-500/50 transition-all"
-                  >
-                    <Mail className="w-6 h-6 text-blue-400" />
-                    <div>
-                      <p className="text-sm text-slate-400">Email Me</p>
-                      <p className="text-white font-semibold">{contactInfo.email}</p>
-                    </div>
-                  </a>
-                )}
+                <Link 
+                  href={`mailto:${contactInfo.email}`}
+                  aria-label="Send an email"  
+                  target="_blank" rel="noopener noreferrer" 
+                  className="flex items-start gap-4 p-4 rounded-xl bg-slate-900/50 border border-slate-800 hover:border-blue-500/50 transition-all"
+                >
+                  <Mail className="w-6 h-6 text-blue-400" />
+                  <div>
+                    <p className="text-sm text-slate-400">Email Me</p>
+                    <p className="text-white font-semibold">{contactInfo.email}</p>
+                  </div>
+                </Link>
+              )}
 
                 {contactInfo.location && (
                   <div className="flex items-start gap-4 p-4 rounded-xl bg-slate-900/50 border border-slate-800">
